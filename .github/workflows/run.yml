@@ -3,9 +3,9 @@ name: run
 
 on:
   workflow_dispatch:
-  # push:
-  # schedule:
-   #  - cron: '0 */2 * * *'
+  push:
+  schedule:
+    - cron: '0 */2 * * *'
 
 jobs:
   build:

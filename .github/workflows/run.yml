@@ -11,17 +11,32 @@ jobs:
   build:
 
     runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: [3.9]
 
     steps:
     - uses: actions/checkout@v2
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v2
+      with:
+        python-version: ${{ matrix.python-version }}
+    - name: Install dependencies
+      run: |
+        # if [ -f actions_requirements.txt ]; then pip install -r actions_requirements.txt; fi
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+    - name: run script
+      run: |
+        # fetch new ip content and update readme file
+        # python update_ips.py
+        python fetch_ips.py
     - name: commit
       id: commit
       run: |
-        git rm -r --cached __pycache__
         git config --global user.email "129744577+jueyn@users.noreply.github.com"
         git config --global user.name "jueyn"
         git add .
-        git commit -m "Ignore Python cache"
+        git commit -m "update readme content"
       continue-on-error: true
     - name: Check on failures
       if: steps.commit.outputs.status == 'failure'
